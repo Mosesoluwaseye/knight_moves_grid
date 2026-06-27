@@ -50,29 +50,34 @@ Criterion Benchmark:
 
 | Algorithm    | Average Time |
 | ------------ | -----------: |
-| Standard BFS |      ~239 µs |
-| Queue BFS    |      ~225 µs |
+| Standard BFS |      ~222 µs |
+| Queue BFS    |      ~246 µs |
 
 ---
 
 ## Benchmark Interpretation
 
-Both algorithms visit every square exactly once, giving them identical asymptotic complexity of O(n²).
+Both algorithms compute the minimum number of knight moves from every square to the top-left corner of the chessboard.
 
-The queue-based implementation performs slightly better because it introduces less overhead while processing the BFS queue.
+Both implementations have identical asymptotic complexity:
 
-The measured benchmark shows:
+* Time Complexity: O(n²)
+* Space Complexity: O(n²)
 
-* Standard BFS: approximately 239 µs
-* Queue BFS: approximately 225 µs
+The benchmark shows that the Standard BFS implementation performs slightly better than the Queue-Based BFS implementation on this workload.
 
-Although both implementations produce identical shortest-path results, the queue-based version achieves a modest performance improvement through more efficient queue handling.
+Measured execution times:
+
+* Standard BFS: approximately 222 µs
+* Queue BFS: approximately 246 µs
+
+The difference is caused by implementation overhead rather than algorithmic complexity. Both algorithms visit every square exactly once, but the Standard BFS introduces fewer constant-factor costs during execution. Despite this small performance difference, both implementations are efficient and satisfy the problem constraints.
 
 ---
 
 ## Project Structure
 
-```
+```text
 knight_moves_grid/
 │
 ├── Cargo.toml
@@ -90,3 +95,45 @@ knight_moves_grid/
 ---
 
 ## Running the Program
+
+```bash
+cargo run
+```
+
+To provide input from a file:
+
+```bash
+cargo run < input.txt
+```
+
+---
+
+## Running Tests
+
+```bash
+cargo test
+```
+
+All unit tests verify that both algorithms produce identical results for several chessboard sizes.
+
+---
+
+## Running Benchmarks
+
+```bash
+cargo bench
+```
+
+Criterion executes both implementations, measures their execution times, and generates a performance comparison.
+
+---
+
+## Project Features
+
+* Two independent BFS implementations
+* Automatic unit tests
+* Criterion performance benchmarks
+* Complexity analysis
+* Benchmark interpretation
+* Modular Rust project structure
+* Compatible with the CSES problem requirements
